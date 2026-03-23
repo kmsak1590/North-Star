@@ -1057,41 +1057,8 @@ function uid() {
 }
 
 // ─── SEED DATA ───────────────────────────────────────────────────────
-const SEED_GOALS = [
-  { id: uid(), category: "work", name: "Deep work sessions", type: "count", target: 3, timeframe: "weekly", current: 2 },
-  { id: uid(), category: "work", name: "Journal work reflections", type: "binary", target: 1, timeframe: "daily", current: 0 },
-  { id: uid(), category: "relationships", name: "Go on 2 dates", type: "count", target: 2, timeframe: "monthly", current: 1 },
-  { id: uid(), category: "relationships", name: "Call Mom", type: "count", target: 4, timeframe: "monthly", current: 4 },
-  { id: uid(), category: "health", name: "Strength training", type: "count", target: 3, timeframe: "weekly", current: 1 },
-  { id: uid(), category: "health", name: "Hit daily macros", type: "binary", target: 1, timeframe: "daily", current: 1 },
-  { id: uid(), category: "joy", name: "Evening walk outside", type: "count", target: 4, timeframe: "weekly", current: 2 },
-];
-
-const SEED_ENERGY = {
-  energizers: ["walk in park", "lending project", "morning coffee ritual"],
-  drainers: ["difficult coworker", "late meetings"],
-};
-
-const SEED_REPORT = {
-  period: monthLabel(new Date(Date.now() - 32 * 86400000)),
-  executive: {
-    strongest: "Relationships",
-    weakest: "Health",
-    momentum: "Improving",
-  },
-  kpis: [
-    { name: "Go on 2 dates", bucket: "relationships", actual: 2, target: 2, pct: 100 },
-    { name: "Call Mom", bucket: "relationships", actual: 4, target: 4, pct: 100 },
-    { name: "Deep work sessions", bucket: "work", actual: 11, target: 12, pct: 92 },
-    { name: "Strength training", bucket: "health", actual: 9, target: 12, pct: 75 },
-    { name: "Evening walk", bucket: "joy", actual: 13, target: 16, pct: 81 },
-  ],
-  insights: [
-    { icon: "⚡", text: "Time in nature — especially your evening walks — consistently lifted your mood and productivity." },
-    { icon: "🌀", text: "Interactions with a specific coworker repeatedly drained your energy. Consider setting clearer boundaries." },
-    { icon: "📈", text: "You showed notable growth in sustained focus work, completing 92% of your deep work targets." },
-  ],
-};
+const SEED_GOALS = [];
+const SEED_ENERGY = { energizers: [], drainers: [] };
 
 // ─── CLAUDE API CALL ─────────────────────────────────────────────────
 async function callClaude(systemPrompt, userMessage) {
@@ -1114,12 +1081,12 @@ async function callClaude(systemPrompt, userMessage) {
 }
 
 // ─── MAIN APP ────────────────────────────────────────────────────────
-export default function App() {
+export default function NorthStar() {
   const [screen, setScreen] = useState("onboarding"); // onboarding | main
   const [tab, setTab] = useState("dashboard");
   const [goals, setGoals] = useState(SEED_GOALS);
   const [energy, setEnergy] = useState(SEED_ENERGY);
-  const [reports, setReports] = useState([SEED_REPORT]);
+  const [reports, setReports] = useState([]);
   const [checkins, setCheckins] = useState([]);
 
   // Onboarding: new goal forms
